@@ -1,5 +1,5 @@
 // run_experiments.cpp - batch driver. Same maps, instances, cost generation and
-// seeds as the original driver. Works with both public_bbmocbs and BB-MO-CBS-H1:
+// seeds as the original driver. Works with both public_bbmocbs and MO-CCH Guided BB-MO-CBS:
 //   algo "bb"     -> RunBBMOCBS (mode bbmode, default 0), CSV label = name=
 //   algo "mocbst" -> RunMOCBS
 #include <algorithm>

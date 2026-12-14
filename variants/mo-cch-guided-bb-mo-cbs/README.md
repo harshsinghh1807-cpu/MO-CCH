@@ -1,6 +1,6 @@
-# BB-MO-CBS-H1
+# MO-CCH Guided BB-MO-CBS
 
-This repository provides a C++ Implementation of the Binary Branching Multi-Objective Conflict-Based Search with Heuristic Bounding Sets (BB-MO-CBS-H1) algorithm [1] for the Multi-Objective Multi-Agent Path Finding (MOMAPF) problem.
+This repository provides a C++ Implementation of the Binary Branching Multi-Objective Conflict-Based Search with Heuristic Bounding Sets (MO-CCH Guided BB-MO-CBS) algorithm [1] for the Multi-Objective Multi-Agent Path Finding (MOMAPF) problem.
 
 ### Algorithm Highlights
 - **Conflict Analysis & Cardinal Conflict Selection (Algorithm 6)**: Analyzes agent conflict pairs to compute cost increments $\Delta_x[o] = \max(0, s - \text{Ideal}_o)$ for each objective using single-objective cheapest path search under constraints. Identifies cardinal pairs and forms subset $M$ of size up to $K$.
@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## Build and run
 
-From this variant folder (`variants/bb-mo-cbs-h1/` in the combined repository), configure and build with:
+From this variant folder (`variants/mo-cch-guided-bb-mo-cbs/` in the combined repository), configure and build with:
 
 ```sh
 cmake -S cpp -B build

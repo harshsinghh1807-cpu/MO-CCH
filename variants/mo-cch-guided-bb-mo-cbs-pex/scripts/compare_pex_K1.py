@@ -79,13 +79,13 @@ def main():
             print(line, flush=True)
             summary.write(line+'\n')
         emit(f'Results: {destination.resolve()}')
-        emit(f'Objectives={len(args.costs)} epsilon={args.epsilon} K=5 cutoff={args.time_limit}s; conflicts means resolved conflict splits.')
+        emit(f'Objectives={len(args.costs)} epsilon={args.epsilon} K=1 cutoff={args.time_limit}s; conflicts means resolved conflict splits.')
         emit('Baseline uses the same low-level search, merging and goal semantics as H1, with H disabled.')
         for instance, scenario in enumerate(args.scenarios,1):
             for agents in args.agents:
                 for repeat in range(1,args.repeats+1):
                     pair = {}
-                    algorithms = [('BBMOCBS-pex','BB-MO-CBS-pex'),('BBMOCBS-pex-H1','BB-MO-CBS-pex-H1')]
+                    algorithms = [('BBMOCBS-pex','BB-MO-CBS-pex'),('BBMOCBS-pex-H1','MO-CCH Guided BB-MO-CBS-pex')]
                     if repeat % 2 == 0:
                         algorithms.reverse()
                     for algorithm,label in algorithms:

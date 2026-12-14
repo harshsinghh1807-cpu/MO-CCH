@@ -359,7 +359,7 @@ NBMOCBS_EMOA::NBMOCBS_EMOA() {
 NBMOCBS_EMOA::~NBMOCBS_EMOA() {};
 
 void NBMOCBS_EMOA::Search(std::vector<long>& starts, std::vector<long>& goals, double time_limit, double eps) {
-  std::cout << "***BB-MO-CBS-H1 search starts***" << std::endl;
+  std::cout << "***MO-CCH Guided BB-MO-CBS search starts***" << std::endl;
   // assign graph pointer here.
   for (int ri = 0; ri < _nAgent; ri++){
     SetGraphPtr(ri, _nAgent, &(_tempAgentGrids[ri]), _agentCosts[ri]);

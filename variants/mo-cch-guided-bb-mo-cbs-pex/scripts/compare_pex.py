@@ -85,7 +85,7 @@ def main():
             for agents in args.agents:
                 for repeat in range(1,args.repeats+1):
                     pair = {}
-                    algorithms = [('BBMOCBS-pex','BB-MO-CBS-pex'),('BBMOCBS-pex-H1','BB-MO-CBS-pex-H1')]
+                    algorithms = [('BBMOCBS-pex','BB-MO-CBS-pex'),('BBMOCBS-pex-H1','MO-CCH Guided BB-MO-CBS-pex')]
                     if repeat % 2 == 0:
                         algorithms.reverse()
                     for algorithm,label in algorithms:

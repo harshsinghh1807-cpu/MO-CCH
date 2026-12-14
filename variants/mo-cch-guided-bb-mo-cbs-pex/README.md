@@ -1,9 +1,9 @@
-# BB-MO-CBS-pex-H1
+# MO-CCH Guided BB-MO-CBS-pex
 
 C++ implementation of **BB-MO-CBS-pex-H**, extending
 [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) with the supplied
-conflict-analysis and lower-bound pruning algorithm. `BB-MO-CBS-apex-H1` is this
-repository's name; `BBMOCBS-pex-H` is the canonical solver name. The default
+conflict-analysis and lower-bound pruning algorithm. The original standalone distribution was named `BB-MO-CBS-apex-H1`;
+`BBMOCBS-pex-H` remains the canonical solver name. The default
 matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal
 conflicts.
 
