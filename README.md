@@ -56,4 +56,4 @@ See the [approximate-search README](variants/mo-cch-guided-bb-mo-cbs-pex/README.
 
 ## Licensing and attribution
 
-The approximate-search implementation is derived from [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) and retains its GPL-3.0 license; see its [LICENSE](variants/mo-cch-guided-bb-mo-cbs-pex/LICENSE) and [NOTICE](variants/mo-cch-guided-bb-mo-cbs-pex/NOTICE). The exact-search implementation retains its original academic and non-commercial distribution terms; consult its README and source notices.
+The approximate-search implementation is derived from [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) and retains its GPL-3.0 license; see its [LICENSE](variants/mo-cch-guided-bb-mo-cbs-pex/LICENSE) and [NOTICE](variants/mo-cch-guided-bb-mo-cbs-pex/NOTICE). The exact-search source README describes the code as intended for academic and non-commercial use. No separate license file is included, so clarify its reuse terms with the original authors.
