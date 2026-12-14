@@ -1,0 +1,15 @@
+.DS_Store
+/build/
+/build-*/
+/variants/*/build/
+/variants/*/build-*/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.log
+__pycache__/
+*.pyc
+/variants/bb-mo-cbs-pex-h1/results/
