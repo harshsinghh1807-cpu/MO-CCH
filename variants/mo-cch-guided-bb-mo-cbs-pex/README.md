@@ -1,9 +1,8 @@
 # MO-CCH Guided BB-MO-CBS-pex
 
-C++ implementation of MO-CCH-guided approximate Binary Branching Multi-Objective Conflict-Based Search. It extends [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) with conflict analysis and branch-specific vector lower bounds. The canonical solver option is `BBMOCBS-pex-H`. The default matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal conflicts.
+C++ implementation of MO-CCH-guided approximate Binary Branching Multi-Objective Conflict-Based Search. It extends an upstream approximate-search implementation with conflict analysis and branch-specific vector lower bounds. The canonical solver option is `BBMOCBS-pex-H`. The default matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal conflicts.
 
-The complete upstream source, low-level Apex search, original solvers and sample
-map are included. The original GPL-3.0 license is retained; see [NOTICE](NOTICE).
+The upstream source, low-level Apex search, original solvers and sample map are included. The original GPL-3.0 license and attribution notice are retained in this directory.
 Generated build files and the upstream precompiled Linux binary are excluded.
 
 ## Build
