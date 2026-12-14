@@ -154,8 +154,7 @@ For turn-cost runs, also pass the matching `--turn-dim` and `--turn-cost` option
 
 ## Implementation and verification
 
-See [the algorithm mapping](docs/ALGORITHM.md) for the correspondence to the
-supplied pseudocode, cache invalidation, feasibility handling and bound bookkeeping.
+See docs/ALGORITHM.md for the correspondence to the supplied pseudocode, cache invalidation, feasibility handling and bound bookkeeping.
 
 `validation/pex_h_regression.cpp` uses an independent exhaustive joint-state solver
 to compare exact Pareto fronts at epsilon zero and check epsilon coverage at positive
@@ -168,5 +167,4 @@ input errors, both solver aliases, turn costs, and JSON output.
 These are bounded regression checks, not a formal proof of the supplied algorithm
 or a performance study. The independent oracle is the correctness reference for the tiny instances.
 The optimized MO-CCH search is also checked against uncached scalar Dijkstra with identical
-returned paths and costs. See [the audit and measured results](docs/HEURISTIC_AUDIT.md)
-for the scope and limitations of the three-objective comparison.
+returned paths and costs. See docs/HEURISTIC_AUDIT.md for the scope and limitations of the three-objective comparison.

@@ -40,7 +40,7 @@ cmake -S variants/mo-cch-guided-bb-mo-cbs/cpp -B build/exact
 cmake --build build/exact -j
 ```
 
-See the [exact-search README](variants/mo-cch-guided-bb-mo-cbs/README.md) for the example executable and details.
+See variants/mo-cch-guided-bb-mo-cbs/README.md for the example executable and details.
 
 ### Approximate search
 
@@ -52,7 +52,7 @@ cmake --build build/approximate -j
 ctest --test-dir build/approximate --output-on-failure
 ```
 
-See the [approximate-search README](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) for dependencies, usage, options, and validation scope.
+See variants/mo-cch-guided-bb-mo-cbs-pex/README.md for dependencies, usage, options, and validation scope.
 
 ## Licensing and attribution
 
