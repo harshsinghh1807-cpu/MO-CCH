@@ -1,11 +1,6 @@
 # MO-CCH Guided BB-MO-CBS-pex
 
-C++ implementation of **BB-MO-CBS-pex-H**, extending
-[FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) with the supplied
-conflict-analysis and lower-bound pruning algorithm. The original standalone distribution was named `BB-MO-CBS-apex-H1`;
-`BBMOCBS-pex-H` remains the canonical solver name. The default
-matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal
-conflicts.
+C++ implementation of MO-CCH-guided approximate Binary Branching Multi-Objective Conflict-Based Search. It extends [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) with conflict analysis and branch-specific vector lower bounds. The canonical solver option is `BBMOCBS-pex-H`. The default matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal conflicts.
 
 The complete upstream source, low-level Apex search, original solvers and sample
 map are included. The original GPL-3.0 license is retained; see [NOTICE](NOTICE).
@@ -42,7 +37,7 @@ Run these commands from the repository root:
   -o output.txt --paths_file paths.json
 ```
 
-`-K 1` runs the H1 configuration. `-K 2` allows two disjoint conflict pairs and
+`-K 1` uses one cardinal conflict pair in the heuristic. `-K 2` allows two disjoint conflict pairs and
 up to four labeled bound vectors. In general, Full has `2^|M|` vectors: raising K
 can materially increase memory and runtime. `-k` is a different, legacy option
 controlling the solution count for `BBMOCBS-k`.
@@ -59,14 +54,11 @@ A larger supplied example:
 ```
 
 Optional `--CB true` prefers representatives with fewer conflicts when merging.
-The default is `--CB false`. `--eager false` is required for both shared pex solvers, which follow
-the supplied representative-at-a-time algorithm. `BBMOCBS-pex` now runs the same implementation as H with the H steps disabled:
-same low-level search, merging, goal occupancy, solution bookkeeping, and deadline.
+The default is `--CB false`. `--eager false` is required for both shared PEX solvers, which follow the representative-at-a-time algorithm. `BBMOCBS-pex` runs the same implementation with MO-CCH guidance disabled: it uses the same low-level search, merging, goal occupancy, solution bookkeeping, and deadline.
 This makes the comparison measure the heuristic. The imported implementation is
 still available as `BBMOCBS-pex-legacy`, with its final cost/path alignment bug fixed.
 Legacy eager updates are available only with that legacy name. `BBMOCBS-eps` and
-`BBMOCBS-k` remain available. `BBMOCBS-pex-H1` and `BBMOCBS-apex-H1` are aliases for
-`BBMOCBS-pex-H`; use `-K 1` for H1.
+`BBMOCBS-k` remain available. `BBMOCBS-pex-H` is the canonical option for MO-CCH-guided approximate search.
 
 ## Three-objective terminal comparison
 
@@ -82,7 +74,7 @@ python3 scripts/compare_pex.py --binary build/bin/bbmocbs_approx \
   --agents 2 4 6 8 10 12 14 16 --epsilon 0.05 --time-limit 300
 ```
 
-This automatically runs **both** pex and H1, prints screenshot-style result lines,
+This automatically runs **both** the PEX baseline and MO-CCH-guided search, prints screenshot-style result lines,
 and saves a timestamped `results/compare-*/` directory containing:
 
 - `comparison.log`: the same summary printed to the terminal;
@@ -176,6 +168,6 @@ input errors, both solver aliases, turn costs, and JSON output.
 
 These are bounded regression checks, not a formal proof of the supplied algorithm
 or a performance study. The independent oracle is the correctness reference for the tiny instances.
-Optimized H is also checked against uncached scalar Dijkstra with identical
+The optimized MO-CCH search is also checked against uncached scalar Dijkstra with identical
 returned paths and costs. See [the audit and measured results](docs/HEURISTIC_AUDIT.md)
 for the scope and limitations of the three-objective comparison.

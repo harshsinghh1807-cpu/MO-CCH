@@ -1,11 +1,17 @@
 # MO-CCH
 
-This repository brings together two MO-CCH guided Binary Branching Multi-Objective Conflict-Based Search implementations for Multi-Objective Multi-Agent Path Finding (MO-MAPF):
+Fleets of robots and vehicles must avoid collisions while balancing competing objectives such as travel time, energy use, and risk. Multi-objective multi-agent path finding (MO-MAPF) captures these trade-offs through the Pareto frontier of cost vectors achievable by collision-free joint paths.
 
-1. **MO-CCH Guided BB-MO-CBS** — the H1 C++ implementation.
-2. **MO-CCH Guided BB-MO-CBS-pex** — the PEX-H C++ implementation.
+Conflict-based solvers branch on which agent must avoid a collision. MO-CCH (Multi-Objective Cardinal-Conflict Heuristic) estimates the cost increase required by each branch. Since the two branches can require incomparable increases across objectives, MO-CCH keeps a separate vector lower bound for each branch. It also combines bounds across conflicts involving disjoint pairs of agents.
 
-Each implementation remains in its own folder with its own build instructions, dependencies, examples, and documentation. The two variants use different build systems and requirements, so build them independently.
+The solver uses these bounds to prioritize search nodes, prune entire nodes, and rule out a child before running a multi-objective search for the affected agent. This repository contains exact and approximate MO-CCH-guided search implementations.
+
+## Implementations
+
+- [MO-CCH Guided BB-MO-CBS](variants/mo-cch-guided-bb-mo-cbs/README.md) applies the heuristic in exact search and includes a C++ API example.
+- [MO-CCH Guided BB-MO-CBS-pex](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) applies the heuristic in approximate search and includes a command-line solver, examples, comparison scripts, and validation notes.
+
+Reported experiments found that, under a fixed runtime limit, MO-CCH increased the total number of instances solved in both exact and approximate search. At higher agent counts, it nearly doubled the exact method's success rate on one benchmark map and more than doubled the approximate method's success rate in several settings at matched approximation tolerances.
 
 ## Repository layout
 
@@ -13,51 +19,41 @@ Each implementation remains in its own folder with its own build instructions, d
 variants/
 ├── mo-cch-guided-bb-mo-cbs/
 │   ├── README.md
-│   └── cpp/                 # C++ headers, sources, tests, and CMake config
+│   └── cpp/                  # C++ headers, sources, tests, and CMake config
 └── mo-cch-guided-bb-mo-cbs-pex/
     ├── README.md
-    ├── src/ inc/             # Solver implementation
-    ├── validation/           # Regression and output checks
-    ├── scripts/              # Comparison runner
-    ├── example/              # Small maps, scenarios, and cost grids
-    └── docs/                 # Algorithm mapping and audit notes
+    ├── src/ inc/              # Solver implementation
+    ├── validation/            # Regression and output checks
+    ├── scripts/               # Comparison runners
+    ├── example/               # Maps, scenarios, and cost grids
+    └── docs/                  # Algorithm mapping and audit notes
 ```
 
-## Which variant should I use?
+## Build
 
-- Start with [MO-CCH Guided BB-MO-CBS](variants/mo-cch-guided-bb-mo-cbs/README.md) for the H1 implementation and its C++ API/test example.
-- Start with [MO-CCH Guided BB-MO-CBS-pex](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) for the PEX-H solver, command-line interface, reproducible comparisons, and detailed algorithm/validation notes.
-
-## Build the variants
-
-### MO-CCH Guided BB-MO-CBS
+### Exact search
 
 Requires CMake and a C++ compiler with C++11 support.
 
 ```sh
-cmake -S variants/mo-cch-guided-bb-mo-cbs/cpp -B build/h1
-cmake --build build/h1 -j
+cmake -S variants/mo-cch-guided-bb-mo-cbs/cpp -B build/exact
+cmake --build build/exact -j
 ```
 
-See the variant README for its example executable and details.
+See the [exact-search README](variants/mo-cch-guided-bb-mo-cbs/README.md) for the example executable and details.
 
-### MO-CCH Guided BB-MO-CBS-pex
+### Approximate search
 
 Requires CMake 3.16+, a C++14 compiler, and Boost `program_options`. Python 3 is optional for CLI validation.
 
 ```sh
-cmake -S variants/mo-cch-guided-bb-mo-cbs-pex -B build/pex-h1 -DCMAKE_BUILD_TYPE=Release
-cmake --build build/pex-h1 -j
-ctest --test-dir build/pex-h1 --output-on-failure
+cmake -S variants/mo-cch-guided-bb-mo-cbs-pex -B build/approximate -DCMAKE_BUILD_TYPE=Release
+cmake --build build/approximate -j
+ctest --test-dir build/approximate --output-on-failure
 ```
 
-See the [PEX README](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) for dependencies, usage, options, and validation scope.
+See the [approximate-search README](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) for dependencies, usage, options, and validation scope.
 
 ## Licensing and attribution
 
-The PEX variant is derived from [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) and retains its GPL-3.0 license; see its [LICENSE](variants/mo-cch-guided-bb-mo-cbs-pex/LICENSE) and [NOTICE](variants/mo-cch-guided-bb-mo-cbs-pex/NOTICE). The original H1 repository describes its distribution as academic and non-commercial; consult its README and source notices for those terms. The variants keep their original notices and are documented separately here.
-
-## Source repositories
-
-- [harshsinghh1807-cpu/BB-MO-CBS-H1](https://github.com/harshsinghh1807-cpu/BB-MO-CBS-H1)
-- [harshsinghh1807-cpu/BB-MO-CBS-apex-H1](https://github.com/harshsinghh1807-cpu/BB-MO-CBS-apex-H1)
+The approximate-search implementation is derived from [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) and retains its GPL-3.0 license; see its [LICENSE](variants/mo-cch-guided-bb-mo-cbs-pex/LICENSE) and [NOTICE](variants/mo-cch-guided-bb-mo-cbs-pex/NOTICE). The exact-search implementation retains its original academic and non-commercial distribution terms; consult its README and source notices.
