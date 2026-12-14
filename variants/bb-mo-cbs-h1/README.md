@@ -30,16 +30,22 @@ SOFTWARE.
 * `cpp/test/` - Contains example code for MO-CBS algorithms
 * `cpp/include/` - Contains header files
 
-## Instructions
+## Build and run
 
-* Clone this repo
-* Compile this repo
-  * `mkdir build`
-  * `cd build`
-  * `cmake ..` (You can specify the build type you like by adding additional args)
-  * `make`
-* Run example in `./test_bb_mocbs `
-* This example shows how to use the code.
+From this variant folder (`variants/bb-mo-cbs-h1/` in the combined repository), configure and build with:
+
+```sh
+cmake -S cpp -B build
+cmake --build build -j
+```
+
+Run the example executable from the variant folder:
+
+```sh
+./build/test_bb_mocbs
+```
+
+The example shows how to use the code.
 
 ## Notes
 
