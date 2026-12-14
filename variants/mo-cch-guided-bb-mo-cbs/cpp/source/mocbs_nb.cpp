@@ -795,7 +795,8 @@ long NBMOCBS_EMOA::_SingleObjCheapestPath(int ri, size_t obj, const std::vector<
   open.push(std::make_tuple(h0, 0L, vo, 0L));
   best_g[std::to_string(vo) + "@" + std::to_string(0)] = 0L;
 
-  long max_t_limit = (last_nc_t > 0 ? last_nc_t : 0) + 500L;
+  long max_t_limit =
+      (last_nc_t > 0 ? last_nc_t : 0) + g.GetCellCountBound() + 1L;
 
   while (!open.empty()) {
     auto curr = open.top();
