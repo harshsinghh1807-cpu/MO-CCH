@@ -8,8 +8,8 @@ The solver uses these bounds to prioritize search nodes, prune entire nodes, and
 
 ## Implementations
 
-- [MO-CCH Guided BB-MO-CBS](variants/mo-cch-guided-bb-mo-cbs/README.md) applies the heuristic in exact search and includes a C++ API example.
-- [MO-CCH Guided BB-MO-CBS-pex](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) applies the heuristic in approximate search and includes a command-line solver, examples, comparison scripts, and validation notes.
+- MO-CCH Guided BB-MO-CBS (variants/mo-cch-guided-bb-mo-cbs/README.md) applies the heuristic in exact search and includes a C++ API example.
+- MO-CCH Guided BB-MO-CBS-pex (variants/mo-cch-guided-bb-mo-cbs-pex/README.md) applies the heuristic in approximate search and includes a command-line solver, examples, comparison scripts, and validation notes.
 
 Reported experiments found that, under a fixed runtime limit, MO-CCH increased the total number of instances solved in both exact and approximate search. At higher agent counts, it nearly doubled the exact method's success rate on one benchmark map and more than doubled the approximate method's success rate in several settings at matched approximation tolerances.
 
@@ -40,7 +40,7 @@ cmake -S variants/mo-cch-guided-bb-mo-cbs/cpp -B build/exact
 cmake --build build/exact -j
 ```
 
-See the [exact-search README](variants/mo-cch-guided-bb-mo-cbs/README.md) for the example executable and details.
+See variants/mo-cch-guided-bb-mo-cbs/README.md for the example executable and details.
 
 ### Approximate search
 
@@ -52,8 +52,8 @@ cmake --build build/approximate -j
 ctest --test-dir build/approximate --output-on-failure
 ```
 
-See the [approximate-search README](variants/mo-cch-guided-bb-mo-cbs-pex/README.md) for dependencies, usage, options, and validation scope.
+See variants/mo-cch-guided-bb-mo-cbs-pex/README.md for dependencies, usage, options, and validation scope.
 
 ## Licensing and attribution
 
-The approximate-search implementation is derived from [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) and retains its GPL-3.0 license; see its [LICENSE](variants/mo-cch-guided-bb-mo-cbs-pex/LICENSE) and [NOTICE](variants/mo-cch-guided-bb-mo-cbs-pex/NOTICE). The exact-search source README describes the code as intended for academic and non-commercial use. No separate license file is included, so clarify its reuse terms with the original authors.
+The approximate-search implementation is derived from an upstream project and retains its GPL-3.0 license and attribution notice in its source directory. The exact-search implementation follows the academic and non-commercial terms stated in its source README; no separate license file is included.

@@ -110,6 +110,10 @@ public:
 
   virtual size_t GetCostDim();
 
+  long GetCellCountBound() const {
+    return static_cast<long>(_nr) * static_cast<long>(_nc);
+  }
+
   virtual long GetGridValue(long u) ;
 
   // image coord, y is row, x is col, i.e. grid[y,x]

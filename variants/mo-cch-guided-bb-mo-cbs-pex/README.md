@@ -1,9 +1,8 @@
 # MO-CCH Guided BB-MO-CBS-pex
 
-C++ implementation of MO-CCH-guided approximate Binary Branching Multi-Objective Conflict-Based Search. It extends [FangjiW/BBMOCBS-approx](https://github.com/FangjiW/BBMOCBS-approx) with conflict analysis and branch-specific vector lower bounds. The canonical solver option is `BBMOCBS-pex-H`. The default matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal conflicts.
+C++ implementation of MO-CCH-guided approximate Binary Branching Multi-Objective Conflict-Based Search. It extends an upstream approximate-search implementation with conflict analysis and branch-specific vector lower bounds. The canonical solver option is `BBMOCBS-pex-H`. The default matching limit is **K = 1**; larger K includes additional agent-disjoint cardinal conflicts.
 
-The complete upstream source, low-level Apex search, original solvers and sample
-map are included. The original GPL-3.0 license is retained; see [NOTICE](NOTICE).
+The upstream source, low-level Apex search, original solvers and sample map are included. The original GPL-3.0 license and attribution notice are retained in this directory.
 Generated build files and the upstream precompiled Linux binary are excluded.
 
 ## Build
@@ -155,8 +154,7 @@ For turn-cost runs, also pass the matching `--turn-dim` and `--turn-cost` option
 
 ## Implementation and verification
 
-See [the algorithm mapping](docs/ALGORITHM.md) for the correspondence to the
-supplied pseudocode, cache invalidation, feasibility handling and bound bookkeeping.
+See docs/ALGORITHM.md for the correspondence to the supplied pseudocode, cache invalidation, feasibility handling and bound bookkeeping.
 
 `validation/pex_h_regression.cpp` uses an independent exhaustive joint-state solver
 to compare exact Pareto fronts at epsilon zero and check epsilon coverage at positive
@@ -169,5 +167,4 @@ input errors, both solver aliases, turn costs, and JSON output.
 These are bounded regression checks, not a formal proof of the supplied algorithm
 or a performance study. The independent oracle is the correctness reference for the tiny instances.
 The optimized MO-CCH search is also checked against uncached scalar Dijkstra with identical
-returned paths and costs. See [the audit and measured results](docs/HEURISTIC_AUDIT.md)
-for the scope and limitations of the three-objective comparison.
+returned paths and costs. See docs/HEURISTIC_AUDIT.md for the scope and limitations of the three-objective comparison.

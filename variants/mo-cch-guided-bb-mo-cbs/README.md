@@ -50,19 +50,3 @@ The example shows how to use the code.
 ## Notes
 
 * For some historical reason, the classes related to BB-MO-CBS is often named with "NB" where NB stands for node-based. This name "Node-Based" is no more used and the real name should be Binary Branching (BB).
-
-## References
-
-Please cite the corresponding papers if you find anything in this repository helpful.
-
-* [1] Binary Branching Multi-Objective Conflict-Based Search for Multi-Agent Path Finding\
-**Zhongqiang Ren**, Jiaoyang Li, Han Zhang, Sven Koenig, Sivakumar Rathinam and Howie Choset.\
-International Conference on Automated Planning and Scheduling (ICAPS), 2023.\
-[[Bibtex](https://wonderren.github.io/files/bibtex_ren23bbmocbs.txt)]
-[[Paper](https://wonderren.github.io/files/ren23_BBMOCBS_ICAPS23.pdf)]
-
-* [2] A Conflict-Based Search Framework for Multi-Objective Multi-Agent Path Finding\
-	**Zhongqiang Ren**, Sivakumar Rathinam, and Howie Choset.\
-	<i>IEEE Transactions on Automation Science and Engineering (T-ASE)</i>, 2022.\
-[[Bibtex](https://wonderren.github.io/files/bibtex_ren21mocbs_tase.txt)]
-[[Paper](https://wonderren.github.io/files/ren22_mocbs_tase_final.pdf)]
