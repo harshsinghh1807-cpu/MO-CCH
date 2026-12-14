@@ -1,4 +1,4 @@
-# MO-CCH Guided BB-MO-CBS Variants
+# MO-CCH
 
 This repository brings together two MO-CCH guided Binary Branching Multi-Objective Conflict-Based Search implementations for Multi-Objective Multi-Agent Path Finding (MO-MAPF):
 
